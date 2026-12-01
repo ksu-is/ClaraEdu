@@ -10,6 +10,9 @@ glossary = {
     "tuition": "El costo de las clases en la universidad.",
 }
 
+months = ["january", "february", "march", "april", "may", "june", "july",
+          "august", "september", "october", "november", "december"]
+
 def get_letter():
     letter = input("Paste the letter here and press Enter: ")
     return letter
@@ -36,6 +39,16 @@ def translate(letter):
     print(spanish)
     return spanish
 
+def find_dates(letter):
+    print("\n--- Fechas importantes ---")
+    dates = []
+    words = letter.lower().replace(",", "").replace(".", "").split()
+    for i in range(len(words)):
+        if words[i] in months and i + 1 < len(words):
+            dates.append(words[i].title() + " " + words[i + 1])
+    print(dates)
+    return dates
+
 def main():
     print("Welcome to ClaraEdu!")
     while True:
@@ -44,6 +57,7 @@ def main():
             letter = get_letter()
             explain_words(letter)
             spanish = translate(letter)
+            dates = find_dates(letter)
         elif choice == "2":
             print("Adios!")
             break
