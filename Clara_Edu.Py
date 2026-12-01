@@ -1,3 +1,4 @@
+from deep_translator import GoogleTranslator
 glossary = {
     "fafsa": "Formulario para pedir ayuda financiera para la universidad.",
     "gpa": "El promedio de las calificaciones del estudiante.",
@@ -22,6 +23,15 @@ def explain_words(letter):
     if not found:
         print("No se encontraron palabras especiales.")
 
+def translate(letter):
+    print("\n--- Carta en espanol ---")
+    try:
+        spanish = GoogleTranslator(source="en", target="es").translate(letter)
+    except Exception:
+        spanish = "No se pudo traducir ahora. Intente otra vez mas tarde."
+    print(spanish)
+    return spanish
+
 def main():
     print("Welcome to ClaraEdu!")
     while True:
@@ -29,6 +39,7 @@ def main():
         if choice == "1":
             letter = get_letter()
             explain_words(letter)
+            spanish = translate(letter)
         elif choice == "2":
             print("Adios!")
             break
