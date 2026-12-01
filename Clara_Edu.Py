@@ -1,6 +1,26 @@
+glossary = {
+    "fafsa": "Formulario para pedir ayuda financiera para la universidad.",
+    "gpa": "El promedio de las calificaciones del estudiante.",
+    "deadline": "Fecha limite: el ultimo dia para hacer algo.",
+    "scholarship": "Beca: dinero para estudiar que no se paga.",
+    "permission slip": "Hoja de permiso que el padre firma.",
+    "transcript": "Documento con las clases y notas del estudiante.",
+    "tuition": "El costo de las clases en la universidad.",
+}
+
 def get_letter():
     letter = input("Paste the letter here and press Enter: ")
     return letter
+
+def explain_words(letter):
+    print("\n--- Palabras importantes ---")
+    found = False
+    for word in glossary:
+        if word in letter.lower():
+            print("{}: {}".format(word.upper(), glossary[word]))
+            found = True
+    if not found:
+        print("No se encontraron palabras especiales.")
 
 def main():
     print("Welcome to ClaraEdu!")
@@ -8,7 +28,7 @@ def main():
         choice = input("\n1 = read a letter, 2 = quit: ")
         if choice == "1":
             letter = get_letter()
-            print(letter)
+            explain_words(letter)
         elif choice == "2":
             print("Adios!")
             break
