@@ -1,3 +1,4 @@
+from deep_translator import GoogleTranslator, MyMemoryTranslator
 from deep_translator import GoogleTranslator
 glossary = {
     "fafsa": "Formulario para pedir ayuda financiera para la universidad.",
@@ -28,7 +29,10 @@ def translate(letter):
     try:
         spanish = GoogleTranslator(source="en", target="es").translate(letter)
     except Exception:
-        spanish = "No se pudo traducir ahora. Intente otra vez mas tarde."
+        try:
+            spanish = MyMemoryTranslator(source="english", target="spanish").translate(letter)
+        except Exception:
+            spanish = "No se pudo traducir ahora. Intente otra vez mas tarde."
     print(spanish)
     return spanish
 
